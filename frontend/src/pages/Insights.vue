@@ -6,13 +6,14 @@ import { emotionDistributionOption } from '../charts/emotionDistribution'
 import { moodTrendOption } from '../charts/moodTrend'
 import { sleepMoodCorrelationOption } from '../charts/correlation'
 import { assessmentRadarOption } from '../charts/assessmentRadar'
+import { assessmentTrendOption } from '../charts/assessmentTrend'
 import { useAssessment } from '../hooks/useAssessment'
 import { useMeditation } from '../hooks/useMeditation'
 import { useMood } from '../hooks/useMood'
 
 const { entries, monthlyAverage, loadMood } = useMood()
 const { totalMinutes, loadMeditations } = useMeditation()
-const { latest, loadAssessments } = useAssessment()
+const { assessments, latest, loadAssessments } = useAssessment()
 
 onMounted(() => Promise.all([loadMood(), loadMeditations(), loadAssessments()]))
 
@@ -39,6 +40,7 @@ const sleepAverage = computed(() => {
   <section class="chart-grid">
     <EChartPanel title="情绪与睡眠相关性" :option="sleepMoodCorrelationOption(entries)" />
     <EChartPanel title="心情趋势" :option="moodTrendOption(entries)" />
+    <EChartPanel title="测评分数趋势" :option="assessmentTrendOption(assessments)" />
     <EChartPanel title="触发情绪分布" :option="emotionDistributionOption(entries)" />
     <EChartPanel title="测评维度" :option="assessmentRadarOption(latest)" />
   </section>
